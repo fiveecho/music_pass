@@ -4,6 +4,7 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   desktop_webview_window
+  flutter_blue_plus_winrt
   url_launcher_windows
   window_to_front
 )

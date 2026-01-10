@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'spotify_track.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 String generateCodeVerifier() {
   const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~';
@@ -30,7 +31,7 @@ class NoTrackPlayingException implements Exception {
 
 
 class SpotifyAuthService {
-  static const String clientId = 'da36489babe44581a7a8bfc3c57f6bb4';
+  static final String clientId = dotenv.env['SPOTIFY_CLIENT_ID']!;
   static const String redirectUri = 'musicpass://callback';
   static String? _accessToken;
 

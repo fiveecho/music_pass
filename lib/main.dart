@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'auth.dart';
 import 'spotify_track.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 enum AuthStatus { unauthenticated, authenticated, error }
 
@@ -8,7 +9,8 @@ class AppState {
   static AuthStatus authStatus = AuthStatus.unauthenticated;
 }
 
-void main() {
+Future <void> main() async{
+  await dotenv.load(fileName: ".env");
   runApp(const MyApp());
 }
 
