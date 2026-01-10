@@ -105,7 +105,7 @@ class SpotifyAuthService {
     debugPrint('==============================');
   }
 
-  static Future<SpotifyTrack?> getCurrentlyPlaying() async {
+  static Future<SpotifyTrack?> getActiveTrack() async {
     final url = Uri.parse('https://api.spotify.com/v1/me/player/currently-playing');
 
     final response = await http.get(
@@ -117,12 +117,37 @@ class SpotifyAuthService {
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
-      return SpotifyTrack.fromJson(data);
+      return SpotifyTrack.fromJson(data['item']);
     } 
-    else if (response.statusCode == 204) {
-      debugPrint('Nothing currently playing');
-      throw NoTrackPlayingException();
+    else if (response.statusCode == 401) {
+      debugPrint('Error: ${response.statusCode}, authorisation token expired.');
+      throw SpotifyUnauthorizedException();
     }
+    else if (response.statusCode == 204) {
+      debugPrint('Nothing currently playing'); 
+      // throw NoTrackPlayingException();
+      return getMostRecentTrack();
+    }
+    else {
+      debugPrint('Error: Unknown error: ${response.statusCode}');
+      throw Exception('Spotify API error: ${response.statusCode}');
+    }
+  }
+
+  static Future<SpotifyTrack?> getMostRecentTrack() async {
+    final url = Uri.parse('https://api.spotify.com/v1/me/player/recently-played?limit=1');
+    final response = await http.get(
+      url,
+      headers: {
+        'Authorization': 'Bearer $_accessToken',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      return SpotifyTrack.fromJson(data['items'][0]['track']);
+    }
+
     else if (response.statusCode == 401) {
       debugPrint('Error: ${response.statusCode}, authorisation token expired.');
       throw SpotifyUnauthorizedException();
@@ -134,4 +159,6 @@ class SpotifyAuthService {
   }
 
 }
+
+
 
