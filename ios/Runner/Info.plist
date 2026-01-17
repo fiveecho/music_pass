@@ -2,6 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSBonjourServices</key>
+		<array>
+			<string>_{YOUR_SERVICE_TYPE}._tcp</string>
+		</array>
+	<key>UIRequiresPersistentWiFi</key> 
+		<true/> 
+	<key>NSBluetoothAlwaysUsageDescription</key> 
+		<string>This app discovers nearby users to exchange music.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+		<string>This app uses Bluetooth to discover nearby users and exchange music.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+		<string>This app discovers nearby users to exchange music.</string>
 	<key>CFBundleURLTypes</key>
 		<array>
 			<dict>

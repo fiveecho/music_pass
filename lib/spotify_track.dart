@@ -26,4 +26,13 @@ class SpotifyTrack {
       albumArtUrl: albumArtUrl,
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'artist': artist,
+      'albumArtUrl': albumArtUrl,
+      'id': id,
+    };
+  }
 }
