@@ -31,12 +31,12 @@ class MusicPassNearbyService {
 
     debugPrint('my devicename: $deviceName');
 
-    // Optionally start advertising & browsing right away
+    // start advertising & browsing right away
     await _nearby.startAdvertisingPeer();
     await _nearby.startBrowsingForPeers();
   }
 
-  // Only wrap sending / receiving SpotifyTrack
+  // only wrap sending / receiving SpotifyTrack
   Future<void> sendTrack(String deviceID, SpotifyTrack track) async {
     final jsonString = json.encode(track.toJson());
     await _nearby.sendMessage(deviceID, jsonString);
