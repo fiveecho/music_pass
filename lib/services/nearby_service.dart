@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter_nearby_connections_plus/flutter_nearby_connections_plus.dart';
+import 'package:flutter_nearby_connections/flutter_nearby_connections.dart';
 import 'package:music_pass/spotify_track.dart';
 import 'package:flutter/foundation.dart';
 
@@ -8,12 +8,18 @@ import 'package:flutter/foundation.dart';
 class MusicPassNearbyService {
   final NearbyService _nearby = NearbyService();
 
+  late final String deviceName;
+
+  NearbyService get raw => _nearby;
+
   Future<void> initNearby({
     required String deviceName,
     required String serviceType,
     Strategy strategy = Strategy.P2P_CLUSTER,
     Function(bool)? callback,
   }) async {
+    this.deviceName = deviceName;
+
     await _nearby.init(
       serviceType: serviceType,
       deviceName: deviceName,
@@ -23,6 +29,8 @@ class MusicPassNearbyService {
       },
     );
 
+    debugPrint('my devicename: $deviceName');
+
     // Optionally start advertising & browsing right away
     await _nearby.startAdvertisingPeer();
     await _nearby.startBrowsingForPeers();
@@ -30,8 +38,14 @@ class MusicPassNearbyService {
 
   // Only wrap sending / receiving SpotifyTrack
   Future<void> sendTrack(String deviceID, SpotifyTrack track) async {
-    final jsonString = jsonEncode(track.toJson());
+    final jsonString = json.encode(track.toJson());
     await _nearby.sendMessage(deviceID, jsonString);
+  }
+
+  Future<void> stop() async {
+    await _nearby.stopAdvertisingPeer();
+    await _nearby.stopBrowsingForPeers();
+    debugPrint('stopped advertising');
   }
 
   StreamSubscription onTrackReceived({
@@ -39,11 +53,13 @@ class MusicPassNearbyService {
   }) {
     return _nearby.dataReceivedSubscription(callback: (data) {
       try {
-        final map = jsonDecode(data['message']);
+        debugPrint("trying to decode track");
+        final map = json.decode(data['message']);
+        debugPrint('decoded track, $map');
         final track = SpotifyTrack.fromJson(map);
         callback(track);
       } catch (e) {
-        debugPrint("Error decoding track: $e");
+        debugPrint("error decoding track: $e");
       }
     });
   }

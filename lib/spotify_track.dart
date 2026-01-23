@@ -29,9 +29,10 @@ class SpotifyTrack {
 
   Map<String, dynamic> toJson() {
     return {
+      // Match Spotify track json structure
       'name': name,
-      'artist': artist,
-      'albumArtUrl': albumArtUrl,
+      'artists': [{'name': artist}],
+      'album':{'images':[{'url':albumArtUrl}]},
       'id': id,
     };
   }

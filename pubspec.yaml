@@ -39,7 +39,7 @@ dependencies:
   crypto: ^3.0.7
   # flutter_blue_plus: ^2.0.3
   flutter_dotenv: ^5.1.0
-  flutter_nearby_connections_plus: ^1.1.1
+  flutter_nearby_connections: ^1.1.2
 
 dev_dependencies:
   flutter_test:

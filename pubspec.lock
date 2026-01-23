@@ -102,14 +102,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.0.0"
-  flutter_nearby_connections_plus:
+  flutter_nearby_connections:
     dependency: "direct main"
     description:
-      name: flutter_nearby_connections_plus
-      sha256: "4db485bccfd21a149b8f9c2891eae252e800338db86deb8a690987d6ecc3b4c4"
+      name: flutter_nearby_connections
+      sha256: f2003fde3df5d99ce15693b1603de168f66a2e7c50b84786191236cc32e3afdc
       url: "https://pub.dev"
     source: hosted
-    version: "1.2.2"
+    version: "1.1.2"
   flutter_test:
     dependency: "direct dev"
     description: flutter
