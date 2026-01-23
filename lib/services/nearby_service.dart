@@ -57,7 +57,9 @@ class MusicPassNearbyService {
         final map = json.decode(data['message']);
         debugPrint('decoded track, $map');
         final track = SpotifyTrack.fromJson(map);
-        callback(track);
+        // Set receivedAt timestamp when track is received
+        final trackWithTimestamp = track.copyWith(receivedAt: DateTime.now());
+        callback(trackWithTimestamp);
       } catch (e) {
         debugPrint("error decoding track: $e");
       }
