@@ -129,7 +129,7 @@ class SpotifyAuthService {
       return getMostRecentTrack();
     }
     else {
-      debugPrint('Error: Unknown error: ${response.statusCode}');
+      debugPrint('Error: Unknown error: ${response.statusCode}, ${response.body}, ${response.reasonPhrase}');
       throw Exception('Spotify API error: ${response.statusCode}');
     }
   }
@@ -153,7 +153,7 @@ class SpotifyAuthService {
       throw SpotifyUnauthorizedException();
     }
     else {
-      debugPrint('Error: Unknown error: ${response.statusCode}');
+      debugPrint('Error: Unknown error: ${response.statusCode}, ${response.body}, ${response.reasonPhrase}');
       throw Exception('Spotify API error: ${response.statusCode}');
     }
   }

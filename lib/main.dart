@@ -335,6 +335,12 @@ class _ActivityPageState extends State<ActivityPage> {
         if (!mounted) return;
 
         setState(() {
+
+          if (receivedTracks.isNotEmpty && receivedTracks[0].id == track.id) {
+            debugPrint('duplicate track received; ignoring: ${track.name}');
+            return;
+          }
+
           receivedTracks.insert(0, track);
           debugPrint('track received!');
           debugPrint('received track name: ${track.name}');
@@ -535,7 +541,7 @@ class _ActivityPageState extends State<ActivityPage> {
                       width: 50,
                       height: 50,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
+                      errorBuilder: (_,_,_,) => Container(
                         width: 50,
                         height: 50,
                         color: Colors.grey.shade800,
