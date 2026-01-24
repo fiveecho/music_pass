@@ -40,6 +40,7 @@ dependencies:
   # flutter_blue_plus: ^2.0.3
   flutter_dotenv: ^5.1.0
   flutter_nearby_connections: ^1.1.2
+  url_launcher: ^6.2.5
 
 dev_dependencies:
   flutter_test:
