@@ -3,4 +3,5 @@
 MusicPass --> (hopefully) P2P music exchange and discovery
 
 Frontend & collaboration
+
 The core application architecture, P2P logic, and Spotify integration were designed and implemented by me. Some frontend components and UX refinements were developed collaboratively with a friend, who showed me how to utilise Claude Code to design the UI.
