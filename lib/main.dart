@@ -40,7 +40,7 @@ class MyApp extends StatelessWidget {
           secondary: spotifyGreen,
           surface: spotifyDarkGrey,
         ),
-        cardTheme: CardTheme(
+        cardTheme: CardThemeData(
           color: spotifyDarkGrey,
           elevation: 4,
           shape: RoundedRectangleBorder(
